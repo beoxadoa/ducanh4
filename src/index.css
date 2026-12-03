@@ -1,0 +1,432 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-vietnam: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-times: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Modern UI Color Theme Presets (override Tailwind blue palette variables dynamically) */
+html[data-color-theme="sky"] {
+  --color-blue-50: #f0f9ff;
+  --color-blue-100: #e0f2fe;
+  --color-blue-200: #bae6fd;
+  --color-blue-300: #7dd3fc;
+  --color-blue-400: #38bdf8;
+  --color-blue-500: #0ea5e9;
+  --color-blue-600: #0284c7;
+  --color-blue-700: #0369a1;
+  --color-blue-800: #075985;
+  --color-blue-900: #0c4a6e;
+  --color-blue-950: #082f49;
+}
+
+html[data-color-theme="cyan"] {
+  --color-blue-50: #ecfeff;
+  --color-blue-100: #cffafe;
+  --color-blue-200: #a5f3fc;
+  --color-blue-300: #67e8f9;
+  --color-blue-400: #22d3ee;
+  --color-blue-500: #06b6d4;
+  --color-blue-600: #0891b2;
+  --color-blue-700: #0e7490;
+  --color-blue-800: #155e75;
+  --color-blue-900: #164e63;
+  --color-blue-950: #083344;
+}
+
+html[data-color-theme="teal"] {
+  --color-blue-50: #f0fdfa;
+  --color-blue-100: #ccfbf1;
+  --color-blue-200: #99f6e4;
+  --color-blue-300: #5eead4;
+  --color-blue-400: #2dd4bf;
+  --color-blue-500: #14b8a6;
+  --color-blue-600: #0d9488;
+  --color-blue-700: #0f766e;
+  --color-blue-800: #115e59;
+  --color-blue-900: #134e4a;
+  --color-blue-950: #042f2e;
+}
+
+html[data-color-theme="emerald"] {
+  --color-blue-50: #ecfdf5;
+  --color-blue-100: #d1fae5;
+  --color-blue-200: #a7f3d0;
+  --color-blue-300: #6ee7b7;
+  --color-blue-400: #34d399;
+  --color-blue-500: #10b981;
+  --color-blue-600: #059669;
+  --color-blue-700: #047857;
+  --color-blue-800: #065f46;
+  --color-blue-900: #064e3b;
+  --color-blue-950: #022c22;
+}
+
+html[data-color-theme="forest"] {
+  --color-blue-50: #f0fdf4;
+  --color-blue-100: #dcfce7;
+  --color-blue-200: #bbf7d0;
+  --color-blue-300: #86efac;
+  --color-blue-400: #4ade80;
+  --color-blue-500: #22c55e;
+  --color-blue-600: #16a34a;
+  --color-blue-700: #15803d;
+  --color-blue-800: #166534;
+  --color-blue-900: #14532d;
+  --color-blue-950: #052e16;
+}
+
+html[data-color-theme="indigo"] {
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #e0e7ff;
+  --color-blue-200: #c7d2fe;
+  --color-blue-300: #a5b4fc;
+  --color-blue-400: #818cf8;
+  --color-blue-500: #6366f1;
+  --color-blue-600: #4f46e5;
+  --color-blue-700: #4338ca;
+  --color-blue-800: #3730a3;
+  --color-blue-900: #312e81;
+  --color-blue-950: #1e1b4b;
+}
+
+html[data-color-theme="violet"] {
+  --color-blue-50: #f5f3ff;
+  --color-blue-100: #ede9fe;
+  --color-blue-200: #ddd6fe;
+  --color-blue-300: #c4b5fd;
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #8b5cf6;
+  --color-blue-600: #7c3aed;
+  --color-blue-700: #6d28d9;
+  --color-blue-800: #5b21b6;
+  --color-blue-900: #4c1d95;
+  --color-blue-950: #2e1065;
+}
+
+html[data-color-theme="fuchsia"] {
+  --color-blue-50: #fdf4ff;
+  --color-blue-100: #fae8ff;
+  --color-blue-200: #f5d0fe;
+  --color-blue-300: #f0abfc;
+  --color-blue-400: #e879f9;
+  --color-blue-500: #d946ef;
+  --color-blue-600: #c026d3;
+  --color-blue-700: #a21caf;
+  --color-blue-800: #86198f;
+  --color-blue-900: #701a75;
+  --color-blue-950: #4a044e;
+}
+
+html[data-color-theme="crimson"] {
+  --color-blue-50: #fff1f2;
+  --color-blue-100: #ffe4e6;
+  --color-blue-200: #fecdd3;
+  --color-blue-300: #fda4af;
+  --color-blue-400: #fb7185;
+  --color-blue-500: #f43f5e;
+  --color-blue-600: #e11d48;
+  --color-blue-700: #be123c;
+  --color-blue-800: #9f1239;
+  --color-blue-900: #881337;
+  --color-blue-950: #4c0519;
+}
+
+html[data-color-theme="scarlet"] {
+  --color-blue-50: #fef2f2;
+  --color-blue-100: #fee2e2;
+  --color-blue-200: #fecaca;
+  --color-blue-300: #fca5a5;
+  --color-blue-400: #f87171;
+  --color-blue-500: #ef4444;
+  --color-blue-600: #dc2626;
+  --color-blue-700: #b91c1c;
+  --color-blue-800: #991b1b;
+  --color-blue-900: #7f1d1d;
+  --color-blue-950: #450a0a;
+}
+
+html[data-color-theme="orange"] {
+  --color-blue-50: #fff7ed;
+  --color-blue-100: #ffedd5;
+  --color-blue-200: #fed7aa;
+  --color-blue-300: #fdba74;
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #ea580c;
+  --color-blue-700: #c2410c;
+  --color-blue-800: #9a3412;
+  --color-blue-900: #7c2d12;
+  --color-blue-950: #431407;
+}
+
+html[data-color-theme="amber"] {
+  --color-blue-50: #fffbeb;
+  --color-blue-100: #fef3c7;
+  --color-blue-200: #fde68a;
+  --color-blue-300: #fcd34d;
+  --color-blue-400: #fbbf24;
+  --color-blue-500: #f59e0b;
+  --color-blue-600: #d97706;
+  --color-blue-700: #b45309;
+  --color-blue-800: #92400e;
+  --color-blue-900: #78350f;
+  --color-blue-950: #451a03;
+}
+
+html[data-color-theme="slate"] {
+  --color-blue-50: #f8fafc;
+  --color-blue-100: #f1f5f9;
+  --color-blue-200: #e2e8f0;
+  --color-blue-300: #cbd5e1;
+  --color-blue-400: #94a3b8;
+  --color-blue-500: #64748b;
+  --color-blue-600: #475569;
+  --color-blue-700: #334155;
+  --color-blue-800: #1e293b;
+  --color-blue-900: #0f172a;
+  --color-blue-950: #020617;
+}
+
+:root {
+  --surface-rgb: 255, 255, 255;
+  --chrome-alpha: 1;
+  --card-alpha: 1;
+  --glass-blur: 0px;
+}
+
+html.dark {
+  --surface-rgb: 15, 23, 42;
+}
+
+html[data-glass-enabled="true"] .app-main-shell {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(at 10% 8%, color-mix(in srgb, var(--color-blue-300) 42%, transparent) 0px, transparent 52%),
+    radial-gradient(at 90% 14%, color-mix(in srgb, var(--color-blue-200) 48%, transparent) 0px, transparent 48%),
+    radial-gradient(at 52% 94%, color-mix(in srgb, var(--color-blue-100) 58%, transparent) 0px, transparent 58%);
+  background-attachment: fixed;
+}
+
+html.dark[data-glass-enabled="true"] .app-main-shell {
+  background-color: #020617;
+  background-image:
+    radial-gradient(at 12% 10%, color-mix(in srgb, var(--color-blue-700) 32%, transparent) 0px, transparent 52%),
+    radial-gradient(at 88% 18%, color-mix(in srgb, var(--color-blue-800) 28%, transparent) 0px, transparent 48%),
+    radial-gradient(at 50% 94%, color-mix(in srgb, var(--color-blue-900) 34%, transparent) 0px, transparent 58%);
+  background-attachment: fixed;
+}
+
+html[data-glass-enabled="true"] .ui-chrome-surface {
+  background-color: rgba(var(--surface-rgb), var(--chrome-alpha)) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+html[data-glass-enabled="true"] .app-main-shell main .rounded-xl.bg-white:not(.print-surface):not(.no-glass),
+html[data-glass-enabled="true"] .app-main-shell main .rounded-2xl.bg-white:not(.print-surface):not(.no-glass),
+html[data-glass-enabled="true"] .app-main-shell main .rounded-xl.dark\:bg-slate-900:not(.print-surface):not(.no-glass),
+html[data-glass-enabled="true"] .app-main-shell main .rounded-2xl.dark\:bg-slate-900:not(.print-surface):not(.no-glass),
+html[data-glass-enabled="true"] .app-main-shell footer {
+  background-color: rgba(var(--surface-rgb), var(--card-alpha)) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 30mm;
+  }
+
+  :root,
+  html,
+  html.dark {
+    --surface-rgb: 255, 255, 255;
+    --chrome-alpha: 1;
+    --card-alpha: 1;
+    --glass-blur: 0px;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-main-shell,
+  .ui-chrome-surface,
+  .app-main-shell main .rounded-xl.bg-white,
+  .app-main-shell main .rounded-2xl.bg-white,
+  .app-main-shell main .rounded-xl.dark\:bg-slate-900,
+  .app-main-shell main .rounded-2xl.dark\:bg-slate-900,
+  .app-main-shell footer {
+    background: #ffffff !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-profile .app-main-shell {
+    display: none !important;
+  }
+
+  body.printing-profile .profile-print-overlay {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-profile .profile-print-container {
+    max-height: none !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* ReportPrintModal portaled A4 print rules (NĐ 30/2020/NĐ-CP) */
+  body.printing-report > *:not(.report-print-portal) {
+    display: none !important;
+  }
+
+  body.printing-report .report-print-portal,
+  body.printing-report .report-print-container,
+  body.printing-report .report-print-body,
+  body.printing-report .report-print-scroll,
+  body.printing-report .report-print-center {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  body.printing-report #printable-a4-content,
+  .print-surface {
+    zoom: 1 !important;
+  }
+
+  body.printing-report #printable-a4-content {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-surface thead,
+  #printable-a4-content thead {
+    display: table-header-group;
+  }
+
+  .print-surface tr,
+  #printable-a4-content tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Legal Library clean A4 print portal */
+  body.printing-legal-doc > *:not(.legal-print-portal) {
+    display: none !important;
+  }
+
+  body.printing-legal-doc .legal-print-portal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: var(--font-times) !important;
+  }
+
+  body.printing-legal-doc .legal-print-portal table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  body.printing-legal-doc .legal-print-portal th,
+  body.printing-legal-doc .legal-print-portal td {
+    border: 1px solid #334155 !important;
+    padding: 4px 6px !important;
+    text-align: left !important;
+    vertical-align: top !important;
+  }
+
+  body.printing-legal-doc .legal-print-portal thead {
+    display: table-header-group;
+  }
+
+  body.printing-legal-doc .legal-print-portal tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
